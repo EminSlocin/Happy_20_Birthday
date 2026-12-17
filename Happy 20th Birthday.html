@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun, Cantik ✨</title>
+    <link rel="icon" type="image/x-icon" href="./logo.ico">
+
+    <!-- Google Fonts: Playfair Display, Plus Jakarta Sans, & Dancing Script -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Konfigurasi Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Dancing Script"', 'cursive'],
+                    },
+                    colors: {
+                        obsidian: '#120B10',
+                        plum: '#1F121B',
+                        softpink: '#F4ACB7',
+                        rosegold: '#E07A8C',
+                        champagne: '#F9DEC9',
+                        blush: '#FFE5EC',
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.6s ease-out forwards',
+                        'pop-in': 'popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                        'spin-slow': 'spin 6s linear infinite',
+                        'wiggle': 'wiggle 0.4s ease-in-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(14px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.92)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(0deg) scale(1)' },
+                            '25%': { transform: 'rotate(-6deg) scale(1.06)' },
+                            '50%': { transform: 'rotate(6deg) scale(1.08)' },
+                            '75%': { transform: 'rotate(-3deg) scale(1.04)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar Belakang Dark Romantic */
+        body {
+            background: radial-gradient(circle at 20% 15%, #2D1826 0%, #170D14 55%, #0D070B 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #FFE5EC;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        input, textarea {
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        /* Canvas partikel latar belakang */
+        #ambient-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Kartu Glassmorphism Gelap */
+        .pastel-card {
+            background: rgba(31, 18, 27, 0.85);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(244, 172, 183, 0.22);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* Animasi Api Lilin Kue Ulang Tahun */
+        .candle-flame {
+            transform-box: fill-box;
+            transform-origin: 50% 100%;
+            animation: flicker 1.6s ease-in-out infinite alternate;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .candle-flame.extinguished {
+            opacity: 0;
+            transform: scale(0.2) translateY(4px);
+            animation: none;
+        }
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-1.5deg); }
+            50% { transform: scale(1.03, 0.98) rotate(1.5deg); }
+            100% { transform: scale(0.98, 1.03) rotate(-1deg); }
+        }
+
+        /* Kepulan Asap Lilin Setelah Ditiup */
+        .candle-smoke {
+            opacity: 0;
+            transform: translateY(0) scale(0.5);
+        }
+        .candle-smoke.puff {
+            animation: smokeRise 1.6s ease-out forwards;
+        }
+        @keyframes smokeRise {
+            0% { opacity: 0.75; transform: translateY(0) scale(0.6); }
+            100% { opacity: 0; transform: translateY(-28px) scale(1.5); }
+        }
+
+        /* Gaya Amplop 3D */
+        .envelope-wrapper {
+            perspective: 1100px;
+        }
+        .envelope-container {
+            position: relative;
+            width: 300px;
+            height: 205px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #3D2133, #2B1624);
+            border-radius: 18px;
+            border: 1px solid rgba(244, 172, 183, 0.35);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+            cursor: pointer;
+            transition: transform 0.35s ease;
+        }
+        .envelope-container:hover {
+            transform: translateY(-5px);
+        }
+        /* Flap Atas Amplop */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 112px;
+            background: linear-gradient(180deg, #522C44 0%, #3A1E30 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s;
+            z-index: 4;
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+        }
+        /* Kantong Bawah & Samping Amplop */
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #341B2B 0%, #24121E 100%);
+            clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+            border-radius: 18px;
+            z-index: 3;
+        }
+        /* Kartu Intipan di dalam Amplop */
+        .envelope-letter-peek {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 14px;
+            height: 168px;
+            background: #FFF9FB;
+            border-radius: 12px;
+            z-index: 2;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+        }
+        /* Segel Hati Rose Gold */
+        .wax-seal {
+            position: absolute;
+            top: 86px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 52px;
+            height: 52px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #F9DEC9, #E07A8C);
+            box-shadow: 0 6px 18px rgba(224, 122, 140, 0.55);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1F121B;
+            font-size: 1.2rem;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        /* State Amplop Terbuka */
+        .envelope-container.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .envelope-container.open .wax-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.4);
+            pointer-events: none;
+        }
+        .envelope-container.open .envelope-letter-peek {
+            transform: translateY(-76px);
+        }
+
+        /* Bingkai Foto Polaroid */
+        .polaroid-frame {
+            background: #FFFDFD;
+            padding: 10px 10px 26px 10px;
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+            transform: rotate(-1.8deg);
+            transition: transform 0.3s ease;
+        }
+        .polaroid-frame:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        /* Typewriter Cursor */
+        .typing-cursor::after {
+            content: '|';
+            color: #F4ACB7;
+            animation: blink 0.9s step-start infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Gift Box Lid & Ribbon Animation */
+        .gift-lid {
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+            transform-origin: bottom right;
+        }
+        .gift-opened .gift-lid {
+            transform: translateY(-48px) rotate(22deg) scale(0.95);
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-softpink selection:text-obsidian flex flex-col items-center justify-center p-4 sm:p-6 relative">
+
+    <!-- Background Ambient Canvas -->
+    <canvas id="ambient-canvas"></canvas>
+
+    <!-- Tombol Musik Latar (Vinyl Player) di Pojok Kiri Atas -->
+    <button type="button" id="music-toggle-btn" title="Putar / Hentikan Musik Latar" class="fixed top-4 left-4 z-40 h-11 px-3.5 rounded-full bg-plum/90 border border-softpink/30 text-softpink hover:bg-softpink/20 active:scale-95 transition-all flex items-center gap-2 shadow-lg cursor-pointer backdrop-blur-md">
+        <span id="vinyl-icon" class="w-6 h-6 rounded-full bg-gradient-to-tr from-softpink to-champagne text-obsidian flex items-center justify-center text-xs shadow-inner animate-spin-slow">
+            <i class="fa-solid fa-music"></i>
+        </span>
+        <span id="music-status-text" class="text-[11px] font-semibold text-blush/90 hidden sm:inline">Musik: On</span>
+    </button>
+
+    <!-- Indikator Progres Langkah (4 Tahap) -->
+    <div id="progress-dots" class="fixed top-5 right-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-30 flex items-center gap-2 bg-plum/85 px-4 py-2 rounded-full border border-softpink/20 shadow-md backdrop-blur-md">
+        <span id="dot-1" class="w-2.5 h-2.5 rounded-full bg-softpink transition-all duration-300 shadow-[0_0_8px_#F4ACB7]"></span>
+        <span id="dot-2" class="w-2 h-2 rounded-full bg-white/20 transition-all duration-300"></span>
+        <span id="dot-3" class="w-2 h-2 rounded-full bg-white/20 transition-all duration-300"></span>
+        <span id="dot-4" class="w-2 h-2 rounded-full bg-white/20 transition-all duration-300"></span>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <main class="w-full max-w-lg z-20 my-auto py-12 relative">
+
+        <!-- =========================================================
+             TAHAP 1: VERIFIKASI ULANG TAHUN LUCU (TOMBOL MENGHINDAR)
+        ========================================================== -->
+        <section id="stage-1" class="pastel-card rounded-3xl p-7 sm:p-9 text-center animate-fade-in relative overflow-hidden">
+            <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-softpink/15 border border-softpink/30 flex items-center justify-center text-4xl animate-float shadow-inner">
+                🎂
+            </div>
+
+            <span class="inline-block px-3.5 py-1 rounded-full bg-softpink/15 border border-softpink/25 text-softpink text-xs font-bold tracking-wider uppercase mb-3">
+                Deteksi Hari Spesial ✨
+            </span>
+
+            <h1 class="font-serif text-2xl sm:text-3xl font-bold text-blush leading-snug mb-3">
+                Bentar dulu... hari ini ada yang lagi ulang tahun ya? 👀
+            </h1>
+
+            <p id="stage1-subtitle" class="text-sm sm:text-base text-blush/80 mb-6 leading-relaxed">
+                Paket ucapan spesial ini terkunci khusus buat <span class="font-bold text-softpink display-name">Sayang</span>. Konfirmasi dulu ya!
+            </p>
+
+            <!-- Arena Interaksi Tombol Menghindar -->
+            <div id="dodge-arena" class="relative w-full h-44 sm:h-48 rounded-2xl bg-obsidian/70 border border-dashed border-softpink/30 flex flex-col items-center justify-center gap-3 p-4 overflow-hidden">
+                <button type="button" id="btn-yes" class="z-10 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-softpink via-rosegold to-champagne text-obsidian font-bold text-sm sm:text-base shadow-[0_8px_24px_rgba(244,172,183,0.35)] hover:brightness-105 active:scale-95 transition-all cursor-pointer">
+                    Iya, aku yang ulang tahun! 🥳
+                </button>
+
+                <button type="button" id="btn-no" class="z-10 px-5 py-2.5 rounded-xl bg-white/10 text-blush/85 border border-white/15 font-semibold text-xs sm:text-sm hover:bg-white/15 transition-all duration-200 cursor-pointer select-none">
+                    Bukan, salah orang nih 🙈
+                </button>
+            </div>
+
+            <p id="tease-text" class="mt-4 text-xs font-medium text-champagne/90 min-h-[20px]">
+                "Jangan lupa nyalain volumenya, dan jawab jujur ya!"
+            </p>
+        </section>
+
+
+        <!-- =========================================================
+             TAHAP 2A: TIUP LILIN KUE ULANG TAHUN INTERAKTIF
+        ========================================================== -->
+        <section id="stage-2" class="hidden pastel-card rounded-3xl p-7 sm:p-9 text-center animate-fade-in relative">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold tracking-wider uppercase text-softpink bg-softpink/15 border border-softpink/25 px-3 py-1 rounded-full">
+                    Make a Wish 🌟
+                </span>
+                <span class="text-xs font-semibold text-champagne">Langkah 2 / 4</span>
+            </div>
+
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-blush mb-2">
+                Tutup Mata &amp; Tiup Lilinnya!
+            </h2>
+            <p class="text-xs sm:text-sm text-blush/80 mb-5 leading-relaxed">
+                Ucapkan harapan terbaikmu dalam hati, lalu klik kue atau tombol di bawah untuk meniup lilinnya.
+            </p>
+
+            <!-- Ilustrasi Kue Ulang Tahun SVG Interaktif -->
+            <div id="cake-container" class="relative w-56 h-52 mx-auto mb-4 cursor-pointer select-none group" title="Klik untuk meniup lilin">
+                <svg viewBox="0 0 220 200" class="w-full h-full drop-shadow-[0_12px_25px_rgba(244,172,183,0.22)]">
+                    <!-- Cahaya Hangat di Sekitar Lilin -->
+                    <circle id="candle-glow-aura" cx="110" cy="48" r="46" fill="url(#flameAura)" class="transition-opacity duration-500" />
+                    <defs>
+                        <radialGradient id="flameAura">
+                            <stop offset="0%" stop-color="#FFE5EC" stop-opacity="0.45" />
+                            <stop offset="100%" stop-color="#F4ACB7" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Piring Kue -->
+                    <ellipse cx="110" cy="176" rx="88" ry="12" fill="#3D2234" />
+                    <ellipse cx="110" cy="173" rx="82" ry="9" fill="#543048" />
+
+                    <!-- Layer Kue Bawah -->
+                    <rect x="44" y="122" width="132" height="50" rx="14" fill="#E07A8C" />
+                    <path d="M44 134 Q60 146 77 134 T110 134 T143 134 T176 134 L176 122 L44 122 Z" fill="#FFE5EC" />
+
+                    <!-- Layer Kue Atas -->
+                    <rect x="62" y="82" width="96" height="42" rx="12" fill="#F4ACB7" />
+                    <path d="M62 94 Q78 105 94 94 T126 94 T158 94 L158 82 L62 82 Z" fill="#FFF5F7" />
+
+                    <!-- Taburan Sprinkle -->
+                    <circle cx="80" cy="112" r="2.5" fill="#F9DEC9" />
+                    <circle cx="110" cy="115" r="2.5" fill="#FFE5EC" />
+                    <circle cx="140" cy="111" r="2.5" fill="#F9DEC9" />
+                    <circle cx="68" cy="154" r="3" fill="#F9DEC9" />
+                    <circle cx="110" cy="158" r="3" fill="#FFE5EC" />
+                    <circle cx="150" cy="153" r="3" fill="#F9DEC9" />
+
+                    <!-- Lilin Ulang Tahun -->
+                    <rect x="104" y="48" width="12" height="34" rx="4" fill="#F9DEC9" />
+                    <line x1="104" y1="57" x2="116" y2="63" stroke="#E07A8C" stroke-width="2.5" />
+                    <line x1="104" y1="67" x2="116" y2="73" stroke="#E07A8C" stroke-width="2.5" />
+
+                    <!-- Sumbu Lilin -->
+                    <line x1="110" y1="42" x2="110" y2="48" stroke="#FFE5EC" stroke-width="2" />
+
+                    <!-- Api Lilin -->
+                    <g class="candle-flame">
+                        <path d="M110 18 C119 28, 120 39, 110 43 C100 39, 101 28, 110 18 Z" fill="#FFB703" />
+                        <path d="M110 24 C115 30, 115 37, 110 40 C105 37, 105 30, 110 24 Z" fill="#FFF3B0" />
+                    </g>
+
+                    <!-- Kepulan Asap Setelah Ditiup -->
+                    <g class="candle-smoke">
+                        <circle cx="110" cy="34" r="5" fill="#FFE5EC" />
+                        <circle cx="105" cy="26" r="4" fill="#F4ACB7" />
+                        <circle cx="114" cy="20" r="3.5" fill="#FFE5EC" />
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Toast Harapan Terkirim -->
+            <div id="wish-toast" class="hidden mb-4 py-2.5 px-4 rounded-2xl bg-softpink/15 border border-softpink/35 text-xs sm:text-sm font-semibold text-champagne animate-pop-in">
+                ✨ Aamiin! Semoga semua doa dan harapan Abel semua terkabul!!
+            </div>
+
+            <!-- Tombol Tiup Lilin -->
+            <button type="button" id="btn-blow-candles" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-softpink via-rosegold to-champagne text-obsidian font-bold text-sm sm:text-base shadow-[0_8px_22px_rgba(244,172,183,0.35)] hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer">
+                Tiup Lilin Sekarang 🌬️🕯️
+            </button>
+
+            <!-- Tombol Lanjut ke Kotak Kado Virtual -->
+            <button type="button" id="btn-to-gift-stage" class="hidden mt-3 w-full py-3.5 rounded-2xl bg-white/10 border border-softpink/40 text-blush font-bold text-sm sm:text-base shadow-md hover:bg-white/20 active:scale-[0.98] transition-all cursor-pointer animate-pop-in">
+                Lanjut Buka Kado Spesial 🎁
+            </button>
+        </section>
+
+
+        <!-- =========================================================
+             TAHAP 2B: KOTAK KADO VIRTUAL INTERAKTIF (UNWRAPPING)
+        ========================================================== -->
+        <section id="stage-gift" class="hidden pastel-card rounded-3xl p-7 sm:p-9 text-center animate-fade-in relative">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold tracking-wider uppercase text-softpink bg-softpink/15 border border-softpink/25 px-3 py-1 rounded-full">
+                    Kejutan Kecil 🎁
+                </span>
+                <span id="gift-tap-counter" class="text-xs font-semibold text-champagne">Ketuk 4x lagi</span>
+            </div>
+
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-blush mb-2">
+                Ada Kado Buat Kamu!
+            </h2>
+            <p id="gift-instruction" class="text-xs sm:text-sm text-blush/80 mb-5 leading-relaxed">
+                Ketuk kotak kadonya berkali-kali sampai pitanya terlepas ya! ✨
+            </p>
+
+            <!-- Kotak Kado Interaktif SVG -->
+            <div id="gift-box-trigger" class="relative w-52 h-52 mx-auto mb-4 flex items-center justify-center cursor-pointer select-none">
+                <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_14px_26px_rgba(244,172,183,0.28)]">
+                    <circle id="gift-inner-glow" cx="100" cy="105" r="55" fill="#FFE5EC" opacity="0" class="transition-opacity duration-500" />
+
+                    <!-- Badan Kotak Kado -->
+                    <rect x="44" y="88" width="112" height="84" rx="14" fill="#E56B84" />
+                    <rect x="44" y="88" width="112" height="14" fill="#C94A67" opacity="0.45" />
+                    <!-- Pita Vertikal Badan -->
+                    <rect x="91" y="88" width="18" height="84" fill="#F9DEC9" />
+
+                    <!-- Tutup Kotak Kado & Pita Atas -->
+                    <g class="gift-lid">
+                        <rect x="36" y="64" width="128" height="26" rx="9" fill="#FF8FA3" />
+                        <rect x="91" y="64" width="18" height="26" fill="#F9DEC9" />
+                        <!-- Simpul Pita Kupu-Kupu -->
+                        <path d="M100 64 C80 40, 58 50, 74 64 Z" fill="#F9DEC9" />
+                        <path d="M100 64 C120 40, 142 50, 126 64 Z" fill="#F9DEC9" />
+                        <circle cx="100" cy="62" r="7" fill="#FFE5EC" />
+                    </g>
+                </svg>
+
+                <!-- Isi Kejutan di dalam Kado -->
+                <div id="gift-reveal-badge" class="hidden absolute inset-0 flex flex-col items-center justify-center p-3 animate-pop-in">
+                    <div class="bg-obsidian/90 border-2 border-softpink/60 rounded-2xl px-4 py-3.5 shadow-xl">
+                        <div class="text-3xl mb-1">👑💖</div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-softpink">VIP Birthday Queen</p>
+                        <p class="text-xs text-blush/90 mt-1">
+                            Berhak atas senyum paling manis &amp; doa terbaik hari ini!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bar Progres Ketukan Kado -->
+            <div id="gift-progress-wrap" class="w-48 h-2 mx-auto bg-obsidian/80 rounded-full overflow-hidden border border-softpink/20 mb-4">
+                <div id="gift-progress-bar" class="h-full w-0 bg-gradient-to-r from-softpink to-champagne transition-all duration-200"></div>
+            </div>
+
+            <!-- Tombol Lanjut ke Amplop Surat -->
+            <button type="button" id="btn-to-envelope-stage" class="hidden mt-2 w-full py-3.5 rounded-2xl bg-gradient-to-r from-softpink via-rosegold to-champagne text-obsidian font-bold text-sm sm:text-base shadow-[0_8px_22px_rgba(244,172,183,0.35)] hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer animate-pop-in">
+                Buka Amplop Suratnya 💌
+            </button>
+        </section>
+
+
+        <!-- =========================================================
+             TAHAP 3A: AMPLOP 3D INTERAKTIF
+        ========================================================== -->
+        <section id="stage-3-envelope" class="hidden pastel-card rounded-3xl p-7 sm:p-10 text-center animate-fade-in">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-softpink/15 border border-softpink/25 text-softpink text-xs font-bold tracking-wider uppercase mb-3">
+                Satu Kejutan Terakhir ✨
+            </span>
+
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-blush mb-2">
+                Ada Surat Ulang Tahun Buat Kamu
+            </h2>
+            <p class="text-xs sm:text-sm text-blush/75 mb-8">
+                Ketuk segel hati pada amplop untuk membuka isinya
+            </p>
+
+            <!-- Komponen Amplop 3D -->
+            <div class="envelope-wrapper py-4 mb-4">
+                <div id="envelope-box" class="envelope-container">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-letter-peek">
+                        <span class="font-script text-xl text-rosegold font-bold">Happy Birthday!</span>
+                        <div class="w-3/4 h-1.5 bg-softpink/40 rounded-full mt-2"></div>
+                        <div class="w-1/2 h-1.5 bg-softpink/30 rounded-full mt-1.5"></div>
+                    </div>
+                    <div class="envelope-pocket"></div>
+                    <div id="envelope-trigger" class="wax-seal" title="Klik untuk membuka">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="btn-open-envelope-alt" class="mt-2 px-6 py-2.5 rounded-full bg-white/10 border border-softpink/30 text-softpink text-xs font-semibold hover:bg-softpink/20 transition-all cursor-pointer">
+                Klik di sini untuk membuka surat 💌
+            </button>
+        </section>
+
+
+        <!-- =========================================================
+             TAHAP 3B: KARTU UCAPAN ULANG TAHUN UTAMA & BINGKAI POLAROID
+        ========================================================== -->
+        <section id="stage-3-card" class="hidden pastel-card rounded-3xl p-6 sm:p-9 animate-pop-in relative overflow-hidden">
+            <!-- Header Kartu -->
+            <div class="flex flex-col items-center text-center border-b border-softpink/20 pb-5 mb-6">
+                <div id="age-badge-container" class="hidden mb-2">
+                    <span class="px-3.5 py-1 rounded-full bg-gradient-to-r from-softpink/25 to-champagne/25 border border-softpink/40 text-champagne text-xs font-bold tracking-wider uppercase">
+                        Happy <span id="display-age"></span>th Birthday ✨
+                    </span>
+                </div>
+
+                <p class="font-script text-2xl sm:text-3xl text-softpink mb-1">
+                    Selamat Ulang Tahun,
+                </p>
+                <h1 class="font-serif text-3xl sm:text-4xl font-bold text-blush tracking-tight display-name">
+                    Sayang
+                </h1>
+            </div>
+
+            <!-- Bingkai Foto Polaroid Opsional -->
+            <div id="photo-wrapper" class="hidden mb-6 flex justify-center">
+                <div class="polaroid-frame w-52 sm:w-60">
+                    <img id="display-photo" src="https://placehold.co/400x400/2D1826/F4ACB7?text=Foto+Spesial" onerror="this.src='https://placehold.co/400x400/2D1826/F4ACB7?text=Foto+Spesial'" alt="Foto Ulang Tahun" class="w-full h-48 sm:h-56 object-cover rounded-lg">
+                    <p id="display-photo-caption" class="font-script text-center text-lg text-[#3D2234] mt-2 font-bold">
+                        The Birthday Girl 👑
+                    </p>
+                </div>
+            </div>
+
+            <!-- Isi Pesan Ulang Tahun (Typewriter) -->
+            <div class="bg-obsidian/65 rounded-2xl p-5 sm:p-6 border border-softpink/20 mb-6 relative">
+                <div class="flex items-center justify-between mb-3">
+                    <i class="fa-solid fa-quote-left text-softpink/40 text-xl"></i>
+                    <button type="button" id="btn-skip-typewriter" class="text-[11px] font-semibold text-softpink hover:underline cursor-pointer">
+                        Tampilkan Semua ✨
+                    </button>
+                </div>
+                <p id="typewriter-message" class="text-sm sm:text-base text-blush/95 leading-relaxed whitespace-pre-line font-normal typing-cursor min-h-[120px]"></p>
+                <div class="mt-5 pt-3 border-t border-softpink/15 text-right">
+                    <p class="text-xs text-blush/65">Dengan penuh cinta &amp; doa terbaik,</p>
+                    <p id="display-sender" class="font-script text-2xl text-softpink font-bold mt-0.5">
+                        Seseorang yang selalu menyayangimu
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tombol Interaktif: Kirim Peluk, Balas Pesan & Ulangi -->
+            <div class="space-y-3">
+                <button type="button" id="btn-hug" class="w-full py-4 rounded-2xl bg-gradient-to-r from-softpink via-rosegold to-champagne text-obsidian font-bold text-sm sm:text-base shadow-[0_10px_25px_rgba(244,172,183,0.3)] hover:brightness-105 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Kirim Peluk &amp; Hujan Konfeti 🎉🤗</span>
+                </button>
+
+                <!-- Kotak Counter Pelukan -->
+                <div id="hug-counter-box" class="hidden py-2.5 px-4 rounded-xl bg-softpink/15 border border-softpink/30 text-center animate-pop-in">
+                    <p class="text-xs font-bold text-blush">
+                        Peluk terkirim: <span id="hug-count" class="text-softpink">0</span>x 💖
+                    </p>
+                    <p id="hug-sweet-msg" class="text-[11px] text-champagne/90 mt-0.5"></p>
+                </div>
+
+                <!-- Tombol Kirim Balasan / Harapan ke WhatsApp -->
+                <button type="button" id="btn-open-reply" class="w-full py-3.5 rounded-2xl bg-white/10 border border-softpink/35 text-blush font-semibold text-xs sm:text-sm hover:bg-softpink/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <span>Lanjut ke Pengiriman Kado</span>
+                    <i class="fa-solid fa-arrow-right text-softpink"></i>
+                </button>
+
+                <!-- Tombol Ulangi dari Awal -->
+                <button type="button" id="btn-replay" class="w-full py-2.5 rounded-xl text-xs font-semibold text-blush/65 hover:text-blush hover:bg-white/5 transition-all cursor-pointer">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> Ulangi Kejutan dari Awal
+                </button>
+            </div>
+        </section>
+
+
+        <!-- =========================================================
+             TAHAP 4: HALAMAN JADWAL TERIMA KADO & PESAN BALASAN
+        ========================================================== -->
+        <section id="stage-4-gift-schedule" class="hidden pastel-card rounded-3xl p-6 sm:p-9 animate-fade-in relative">
+            <div class="flex items-center justify-between border-b border-softpink/20 pb-4 mb-5">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-softpink/15 border border-softpink/25 text-softpink text-[11px] font-bold tracking-wider uppercase mb-1.5">
+                        Pengiriman Kado
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-blush">
+                        Kapan Mau Nerima Kadonya?
+                    </h2>
+                </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-blush/80 mb-6 leading-relaxed">
+                Pilih tanggal kamu siap menerima paket kadonya, lalu tulis pesan dari Abel kalau ada.
+            </p>
+
+            <form id="reply-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="input-gift-date" class="block text-xs font-semibold text-champagne mb-1.5">
+                            Tanggal Terima Paket Kado
+                        </label>
+                        <input type="date" id="input-gift-date" required class="w-full px-3.5 py-3 rounded-xl bg-obsidian/80 border border-softpink/30 text-blush text-sm focus:outline-none focus:border-softpink [color-scheme:dark]">
+                    </div>
+                    <div>
+                        <label for="input-gift-time" class="block text-xs font-semibold text-champagne mb-1.5">
+                            Jam Terima Paket Kado
+                        </label>
+                        <input type="time" id="input-gift-time" required class="w-full px-3.5 py-3 rounded-xl bg-obsidian/80 border border-softpink/30 text-blush text-sm focus:outline-none focus:border-softpink [color-scheme:dark]">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="input-reply-text" class="block text-xs font-semibold text-champagne mb-1.5">
+                        Pesan / Balasan Kamu
+                    </label>
+                    <textarea id="input-reply-text" rows="4" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian/80 border border-softpink/30 text-blush text-sm focus:outline-none focus:border-softpink leading-relaxed" placeholder="Tulis pesan atau catatan di sini..."></textarea>
+                </div>
+
+                <div class="flex gap-2 pt-1">
+                    <button type="button" id="btn-copy-reply" class="px-4 py-3.5 rounded-xl bg-white/10 border border-softpink/30 text-blush text-xs sm:text-sm font-semibold hover:bg-white/20 transition-all cursor-pointer">
+                        <i class="fa-regular fa-copy mr-1"></i> Salin
+                    </button>
+                    <button type="submit" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold text-xs sm:text-sm shadow-md hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Kirim ke WhatsApp</span>
+                    </button>
+                </div>
+
+                <p id="copy-reply-feedback" class="hidden text-center text-[11px] text-emerald-400 font-semibold">
+                    Pesan berhasil disalin ke clipboard.
+                </p>
+
+                <button type="button" id="btn-back-to-card" class="w-full py-2.5 rounded-xl text-xs font-semibold text-blush/65 hover:text-blush hover:bg-white/5 transition-all cursor-pointer">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Kembali ke Kartu Ucapan
+                </button>
+            </form>
+        </section>
+    </main>
+
+
+    <!-- =========================================================
+         LOGIKA INTERAKTIF JAVASCRIPT
+    ========================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* =====================================================================
+               PANDUAN KUSTOMISASI UNTUK GITHUB PAGES (UBAH BAGIAN INI SAJA!)
+               =====================================================================
+               1. recipient    : Ganti "Sayang" dengan nama panggilan dia.
+               2. age          : Isi angka usianya (misal "21"), atau kosongkan "" 
+                                 jika tidak ingin menampilkan badge usia.
+               3. message      : Isi ucapan & doa ulang tahunmu. Gunakan \n untuk
+                                 membuat baris baru / paragraf baru.
+               4. sender       : Ganti dengan nama panggilanmu sebagai pengirim.
+               5. photoUrl     : - Jika pakai file foto di folder GitHub yang sama:
+                                   isi "./nama-foto.jpg" (contoh: "./foto-kita.jpg")
+                                 - Jika pakai link gambar dari internet:
+                                   isi "https://link-gambar-kamu.com/foto.jpg"
+                                 - Jika tidak ingin menampilkan foto: biarkan ""
+               6. photoCaption : Teks kecil di bawah foto Polaroid.
+               7. waNumber     : Nomor WhatsApp tujuan balasan/wishlist dia.
+                                 Wajib diawali kode negara 62 tanpa + atau spasi.
+                                 Contoh: "6281234567890"
+            ===================================================================== */
+            const cardData = {
+                // 1. NAMA PANGGILAN DIA:
+                recipient: "Abel",
+
+                // 2. USIA ULANG TAHUN (OPSIONAL, CONTOH: "21" ATAU ""):
+                age: "20",
+
+                // 3. ISI PESAN & DOA ULANG TAHUN (GUNAKAN \n UNTUK GANTI BARIS):
+                message: "Selamat ulang tahun, perempuan hebat, tangguh, cantik, manis, imut tentunya! 🎂✨\n\nSelamat sudah kepala 2 wkwwk, maaf maaf,\n\nSelamat buat ulang tahun ke-20 nya yakk cantik, semoga segala rencana dari yang terkecil hingga terbesar bisa tercapai semua,\nDiberi kelancaran selalu dalam keluarga, perkuliahan, pertemanan, persahabatan, dan diri Abel sendiri,\ndan tentunya segala doa yang terbaik dari Kamu, ortu, semua orang terdekat Abel bisa tercapai semua,AMIN.\n\nApapun yang kamu kejar tahun ini, ingat Tuhan, Papa mama kamu, temen-temen, sahabat,aku, siap mendukung kamu disegala rintagan yang ada.\nYaaaa banyak lagi doa buat kamu pastinya, Sehat selalu dalam jiwa, raga, pikiran, roh, AMIN.\n\nHappy birthday, cantik! 💖",
+
+                // 4. NAMA PENGIRIM (NAMAMU):
+                sender: "Seseorang yang selalu menyayangimu",
+
+                // 5. URL GAMBAR ATAU NAMA FILE FOTO DI GITHUB (CONTOH: "./foto.jpg" ATAU "https://..."):
+                photoUrl: "foto.jpg",
+
+                // 6. KETERANGAN DI BAWAH FOTO POLAROID:
+                photoCaption: "The Birthday Girl 👑",
+
+                // 7. NOMOR WHATSAPP TUJUAN BALASAN (AWALI DENGAN 62, CONTOH: "6281234567890"):
+                waNumber: "6283121960720"
+            };
+            /* =====================================================================
+               BATAS AKHIR PENGATURAN KONTEN (KODE DI BAWAH TIDAK PERLU DIUBAH)
+            ===================================================================== */
+
+            let candlesBlown = false;
+            let giftTaps = 0;
+            const GIFT_MAX_TAPS = 4;
+            let hugCount = 0;
+            let typewriterTimeout = null;
+            let dodgeCount = 0;
+
+            // =========================================================
+            // MUSIK LATAR ROMANTIS (WEB AUDIO API MUSIC BOX)
+            // =========================================================
+            let audioCtx = null;
+            let isMusicPlaying = false;
+            let userMutedMusic = false;
+            let musicInterval = null;
+            let currentNoteIndex = 0;
+
+            const musicToggleBtn = document.getElementById('music-toggle-btn');
+            const vinylIcon = document.getElementById('vinyl-icon');
+            const musicStatusText = document.getElementById('music-status-text');
+
+            // Melodi lembut Happy Birthday dalam tangga nada F Mayor (Music Box style)
+            const birthdayMelody = [
+                { freq: 261.63, dur: 0.35 }, { freq: 261.63, dur: 0.25 }, { freq: 293.66, dur: 0.6 }, { freq: 261.63, dur: 0.6 }, { freq: 349.23, dur: 0.6 }, { freq: 329.63, dur: 1.1 },
+                { freq: 261.63, dur: 0.35 }, { freq: 261.63, dur: 0.25 }, { freq: 293.66, dur: 0.6 }, { freq: 261.63, dur: 0.6 }, { freq: 392.00, dur: 0.6 }, { freq: 349.23, dur: 1.1 },
+                { freq: 261.63, dur: 0.35 }, { freq: 261.63, dur: 0.25 }, { freq: 523.25, dur: 0.6 }, { freq: 440.00, dur: 0.6 }, { freq: 349.23, dur: 0.5 }, { freq: 329.63, dur: 0.5 }, { freq: 293.66, dur: 1.0 },
+                { freq: 466.16, dur: 0.35 }, { freq: 466.16, dur: 0.25 }, { freq: 440.00, dur: 0.6 }, { freq: 349.23, dur: 0.6 }, { freq: 392.00, dur: 0.6 }, { freq: 349.23, dur: 1.3 }
+            ];
+
+            function playMusicBoxNote(freq, duration) {
+                if (!audioCtx || !isMusicPlaying) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const oscHarmonic = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                oscHarmonic.type = 'triangle';
+                oscHarmonic.frequency.setValueAtTime(freq * 2, now);
+
+                const harmonicGain = audioCtx.createGain();
+                harmonicGain.gain.setValueAtTime(0.015, now);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(0.075, now + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.45);
+
+                osc.connect(gain);
+                oscHarmonic.connect(harmonicGain);
+                harmonicGain.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now);
+                oscHarmonic.start(now);
+                osc.stop(now + duration + 0.5);
+                oscHarmonic.stop(now + duration + 0.5);
+            }
+
+            function scheduleNextNote() {
+                if (!isMusicPlaying) return;
+                const note = birthdayMelody[currentNoteIndex];
+                playMusicBoxNote(note.freq, note.dur);
+                currentNoteIndex = (currentNoteIndex + 1) % birthdayMelody.length;
+                musicInterval = setTimeout(scheduleNextNote, note.dur * 820);
+            }
+
+            function startBackgroundMusic() {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                }
+                if (!audioCtx) return;
+
+                userMutedMusic = false;
+                vinylIcon.classList.add('animate-spin-slow');
+                musicStatusText.textContent = "Musik: On";
+
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+
+                if (!isMusicPlaying) {
+                    isMusicPlaying = true;
+                    scheduleNextNote();
+                }
+            }
+
+            function stopBackgroundMusic() {
+                userMutedMusic = true;
+                isMusicPlaying = false;
+                if (musicInterval) clearTimeout(musicInterval);
+                vinylIcon.classList.remove('animate-spin-slow');
+                musicStatusText.textContent = "Musik: Off";
+            }
+
+            musicToggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (!userMutedMusic) {
+                    stopBackgroundMusic();
+                } else {
+                    startBackgroundMusic();
+                }
+            });
+
+            // Aktifkan audio pada interaksi pertama di halaman (dan jadwalkan ulang jika sebelumnya tertahan browser)
+            function handleFirstGesture() {
+                if (userMutedMusic) return;
+
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                }
+                if (!audioCtx) return;
+
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().then(() => {
+                        if (!userMutedMusic) {
+                            if (musicInterval) clearTimeout(musicInterval);
+                            isMusicPlaying = true;
+                            scheduleNextNote();
+                        }
+                    }).catch(() => {});
+                } else if (!isMusicPlaying) {
+                    isMusicPlaying = true;
+                    scheduleNextNote();
+                }
+            }
+
+            ['pointerdown', 'touchstart', 'click', 'keydown'].forEach((evt) => {
+                window.addEventListener(evt, handleFirstGesture, { capture: true });
+            });
+
+            // --- ELEMEN DOM ---
+            const stage1 = document.getElementById('stage-1');
+            const stage2 = document.getElementById('stage-2');
+            const stageGift = document.getElementById('stage-gift');
+            const stage3Envelope = document.getElementById('stage-3-envelope');
+            const stage3Card = document.getElementById('stage-3-card');
+            const stage4GiftSchedule = document.getElementById('stage-4-gift-schedule');
+
+            const dot1 = document.getElementById('dot-1');
+            const dot2 = document.getElementById('dot-2');
+            const dot3 = document.getElementById('dot-3');
+            const dot4 = document.getElementById('dot-4');
+
+            // Sinkronisasi data dari cardData ke tampilan
+            function syncDataToUI() {
+                document.querySelectorAll('.display-name').forEach(el => {
+                    el.textContent = cardData.recipient || "Sayang";
+                });
+
+                const ageBadge = document.getElementById('age-badge-container');
+                if (cardData.age && String(cardData.age).trim() !== "") {
+                    document.getElementById('display-age').textContent = cardData.age;
+                    ageBadge.classList.remove('hidden');
+                } else {
+                    ageBadge.classList.add('hidden');
+                }
+
+                document.getElementById('display-sender').textContent = cardData.sender || "Seseorang yang selalu menyayangimu";
+
+                const photoWrapper = document.getElementById('photo-wrapper');
+                const displayPhoto = document.getElementById('display-photo');
+                const displayPhotoCaption = document.getElementById('display-photo-caption');
+                if (cardData.photoUrl && cardData.photoUrl.trim() !== "") {
+                    displayPhoto.src = cardData.photoUrl;
+                    displayPhotoCaption.textContent = cardData.photoCaption || "The Birthday Girl 👑";
+                    photoWrapper.classList.remove('hidden');
+                } else {
+                    photoWrapper.classList.add('hidden');
+                }
+            }
+            syncDataToUI();
+
+            // Helper navigasi tahap
+            function setStage(step) {
+                stage1.classList.add('hidden');
+                stage2.classList.add('hidden');
+                stageGift.classList.add('hidden');
+                stage3Envelope.classList.add('hidden');
+                stage3Card.classList.add('hidden');
+                stage4GiftSchedule.classList.add('hidden');
+
+                [dot1, dot2, dot3, dot4].forEach(d => {
+                    d.className = 'w-2 h-2 rounded-full bg-white/20 transition-all duration-300';
+                });
+
+                if (step === 1) {
+                    stage1.classList.remove('hidden');
+                    dot1.className = 'w-2.5 h-2.5 rounded-full bg-softpink transition-all duration-300 shadow-[0_0_8px_#F4ACB7]';
+                } else if (step === 2) {
+                    stage2.classList.remove('hidden');
+                    dot2.className = 'w-2.5 h-2.5 rounded-full bg-softpink transition-all duration-300 shadow-[0_0_8px_#F4ACB7]';
+                } else if (step === 3) {
+                    stageGift.classList.remove('hidden');
+                    dot3.className = 'w-2.5 h-2.5 rounded-full bg-softpink transition-all duration-300 shadow-[0_0_8px_#F4ACB7]';
+                } else if (step === 4) {
+                    stage3Envelope.classList.remove('hidden');
+                    dot4.className = 'w-2.5 h-2.5 rounded-full bg-softpink transition-all duration-300 shadow-[0_0_8px_#F4ACB7]';
+                } else if (step === 5) {
+                    stage3Card.classList.remove('hidden');
+                    dot4.className = 'w-2.5 h-2.5 rounded-full bg-softpink transition-all duration-300 shadow-[0_0_8px_#F4ACB7]';
+                    startTypewriter(cardData.message);
+                } else if (step === 6) {
+                    stage4GiftSchedule.classList.remove('hidden');
+                    dot4.className = 'w-2.5 h-2.5 rounded-full bg-softpink transition-all duration-300 shadow-[0_0_8px_#F4ACB7]';
+                }
+            }
+
+
+            // =========================================================
+            // LOGIKA TAHAP 1: TOMBOL "IYA" & TOMBOL "BUKAN" MENGHINDAR
+            // =========================================================
+            const dodgeArena = document.getElementById('dodge-arena');
+            const btnYes = document.getElementById('btn-yes');
+            const btnNo = document.getElementById('btn-no');
+            const teaseText = document.getElementById('tease-text');
+
+            const teaseMessages = [
+                "Masa sih bukan?~",
+                "Sensor ulang tahun mendeteksi Abel bohong!",
+                "Udah ngaku aja, hari ini kan hari spesial Abel!",
+                "Percuma dikejar, tombolnya lari terus tuh~"
+            ];
+
+            function moveNoButton(e) {
+                if (e && e.cancelable) e.preventDefault();
+                dodgeCount++;
+                teaseText.textContent = teaseMessages[(dodgeCount - 1) % teaseMessages.length];
+
+                const arenaRect = dodgeArena.getBoundingClientRect();
+                const btnRect = btnNo.getBoundingClientRect();
+
+                const maxX = Math.max(8, arenaRect.width - btnRect.width - 16);
+                const maxY = Math.max(8, arenaRect.height - btnRect.height - 16);
+
+                const randomX = Math.floor(Math.random() * maxX) + 8;
+                const randomY = Math.floor(Math.random() * maxY) + 8;
+
+                btnNo.style.position = 'absolute';
+                btnNo.style.left = `${randomX}px`;
+                btnNo.style.top = `${randomY}px`;
+            }
+
+            btnNo.addEventListener('mouseenter', moveNoButton);
+            btnNo.addEventListener('touchstart', moveNoButton, { passive: false });
+            btnNo.addEventListener('click', moveNoButton);
+
+            btnYes.addEventListener('click', () => {
+                triggerBirthdayConfetti(0.6);
+                setStage(2);
+            });
+
+
+            // =========================================================
+            // LOGIKA HALAMAN JADWAL KADO & KIRIM KE WHATSAPP
+            // =========================================================
+            const btnOpenReply = document.getElementById('btn-open-reply');
+            const btnBackToCard = document.getElementById('btn-back-to-card');
+            const replyForm = document.getElementById('reply-form');
+            const inputGiftDate = document.getElementById('input-gift-date');
+            const inputGiftTime = document.getElementById('input-gift-time');
+            const inputReplyText = document.getElementById('input-reply-text');
+            const btnCopyReply = document.getElementById('btn-copy-reply');
+            const copyReplyFeedback = document.getElementById('copy-reply-feedback');
+
+            btnOpenReply.addEventListener('click', () => {
+                copyReplyFeedback.classList.add('hidden');
+                setStage(6);
+            });
+
+            btnBackToCard.addEventListener('click', () => {
+                stage4GiftSchedule.classList.add('hidden');
+                stage3Card.classList.remove('hidden');
+            });
+
+            function formatSelectedDate(dateValue) {
+                if (!dateValue) return "-";
+                const parts = dateValue.split('-');
+                if (parts.length !== 3) return dateValue;
+                const months = [
+                    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+                    "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+                ];
+                const year = parts[0];
+                const month = months[parseInt(parts[1], 10) - 1] || parts[1];
+                const day = parseInt(parts[2], 10);
+                return `${day} ${month} ${year}`;
+            }
+
+            function formatWhatsAppReplyMessage() {
+                const formattedDate = formatSelectedDate(inputGiftDate.value);
+                const formattedTime = inputGiftTime.value ? `${inputGiftTime.value} WIB` : "-";
+                const userMsg = inputReplyText.value.trim();
+                return `Halo ini balasan dari yang lagi Ulang Tahun,\nJumlah pelukan virtual: ${hugCount} kali\nTanggal terima paket kado: ${formattedDate}\nJam terima paket kado: ${formattedTime}\nPesan:\n${userMsg}\n\n~ A. Isabel Maxsis`;
+            }
+
+            btnCopyReply.addEventListener('click', () => {
+                const fullFormattedText = formatWhatsAppReplyMessage();
+                const tempInput = document.createElement('textarea');
+                tempInput.value = fullFormattedText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    copyReplyFeedback.classList.remove('hidden');
+                } catch (err) {}
+                document.body.removeChild(tempInput);
+            });
+
+            replyForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const fullFormattedText = formatWhatsAppReplyMessage();
+                const encodedMsg = encodeURIComponent(fullFormattedText);
+                const cleanWa = (cardData.waNumber || "").replace(/\D/g, '');
+                const waUrl = cleanWa
+                    ? `https://wa.me/${cleanWa}?text=${encodedMsg}`
+                    : `https://wa.me/?text=${encodedMsg}`;
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+            });
+
+
+            // =========================================================
+            // LOGIKA TAHAP 2A: TIUP LILIN KUE ULANG TAHUN
+            // =========================================================
+            const btnBlowCandles = document.getElementById('btn-blow-candles');
+            const btnToGiftStage = document.getElementById('btn-to-gift-stage');
+            const cakeContainer = document.getElementById('cake-container');
+            const wishToast = document.getElementById('wish-toast');
+
+            function blowOutCandles() {
+                if (candlesBlown) return;
+                candlesBlown = true;
+
+                document.querySelectorAll('.candle-flame').forEach(flame => {
+                    flame.classList.add('extinguished');
+                });
+                document.querySelectorAll('.candle-smoke').forEach(smoke => {
+                    smoke.classList.add('puff');
+                });
+                const glowAura = document.getElementById('candle-glow-aura');
+                if (glowAura) glowAura.style.opacity = '0';
+
+                triggerBirthdayConfetti(0.8);
+
+                wishToast.classList.remove('hidden');
+                btnBlowCandles.classList.add('hidden');
+                btnToGiftStage.classList.remove('hidden');
+            }
+
+            btnBlowCandles.addEventListener('click', blowOutCandles);
+            cakeContainer.addEventListener('click', blowOutCandles);
+            btnToGiftStage.addEventListener('click', () => {
+                setStage(3);
+            });
+
+
+            // =========================================================
+            // LOGIKA TAHAP 2B: KOTAK KADO VIRTUAL (UNWRAPPING)
+            // =========================================================
+            const giftBoxTrigger = document.getElementById('gift-box-trigger');
+            const giftTapCounter = document.getElementById('gift-tap-counter');
+            const giftInstruction = document.getElementById('gift-instruction');
+            const giftProgressBar = document.getElementById('gift-progress-bar');
+            const giftProgressWrap = document.getElementById('gift-progress-wrap');
+            const giftRevealBadge = document.getElementById('gift-reveal-badge');
+            const giftInnerGlow = document.getElementById('gift-inner-glow');
+            const btnToEnvelopeStage = document.getElementById('btn-to-envelope-stage');
+
+            giftBoxTrigger.addEventListener('click', () => {
+                if (giftTaps >= GIFT_MAX_TAPS) return;
+                giftTaps++;
+
+                giftBoxTrigger.classList.remove('animate-wiggle');
+                void giftBoxTrigger.offsetWidth;
+                giftBoxTrigger.classList.add('animate-wiggle');
+
+                const remaining = GIFT_MAX_TAPS - giftTaps;
+                const pct = Math.min(100, Math.round((giftTaps / GIFT_MAX_TAPS) * 100));
+                giftProgressBar.style.width = `${pct}%`;
+
+                if (remaining > 0) {
+                    giftTapCounter.textContent = `Ketuk ${remaining}x lagi`;
+                } else {
+                    giftTapCounter.textContent = "Terbuka! ✨";
+                    giftBoxTrigger.classList.add('gift-opened');
+                    if (giftInnerGlow) giftInnerGlow.style.opacity = '0.9';
+                    giftInstruction.textContent = "Yeay! Kejutan spesial buat ratu ulang tahun hari ini 💖";
+                    giftProgressWrap.classList.add('hidden');
+                    giftRevealBadge.classList.remove('hidden');
+                    btnToEnvelopeStage.classList.remove('hidden');
+                    triggerBirthdayConfetti(0.95);
+                }
+            });
+
+            btnToEnvelopeStage.addEventListener('click', () => {
+                setStage(4);
+            });
+
+
+            // =========================================================
+            // LOGIKA TAHAP 3: AMPLOP 3D & KARTU UCAPAN ULANG TAHUN
+            // =========================================================
+            const envelopeTrigger = document.getElementById('envelope-trigger');
+            const btnOpenEnvelopeAlt = document.getElementById('btn-open-envelope-alt');
+            const envelopeBox = document.getElementById('envelope-box');
+            const btnSkipTypewriter = document.getElementById('btn-skip-typewriter');
+
+            function openEnvelopeSequence() {
+                if (envelopeBox.classList.contains('open')) return;
+                envelopeBox.classList.add('open');
+
+                triggerBirthdayConfetti(0.7);
+
+                setTimeout(() => {
+                    setStage(5);
+                }, 1150);
+            }
+
+            envelopeBox.addEventListener('click', openEnvelopeSequence);
+            envelopeTrigger.addEventListener('click', openEnvelopeSequence);
+            btnOpenEnvelopeAlt.addEventListener('click', openEnvelopeSequence);
+
+            // Efek Mesin Tik (Typewriter)
+            function startTypewriter(fullText) {
+                const msgEl = document.getElementById('typewriter-message');
+                if (typewriterTimeout) clearTimeout(typewriterTimeout);
+                msgEl.textContent = "";
+                msgEl.classList.add('typing-cursor');
+                btnSkipTypewriter.classList.remove('hidden');
+
+                let index = 0;
+                function typeNextChar() {
+                    if (index < fullText.length) {
+                        msgEl.textContent += fullText.charAt(index);
+                        index++;
+                        const delay = fullText.charAt(index - 1) === '\n' ? 180 : 24;
+                        typewriterTimeout = setTimeout(typeNextChar, delay);
+                    } else {
+                        msgEl.classList.remove('typing-cursor');
+                        btnSkipTypewriter.classList.add('hidden');
+                        triggerBirthdayConfetti(1);
+                    }
+                }
+                typeNextChar();
+            }
+
+            // Tombol Percepat / Tampilkan Semua Teks
+            btnSkipTypewriter.addEventListener('click', () => {
+                if (typewriterTimeout) clearTimeout(typewriterTimeout);
+                const msgEl = document.getElementById('typewriter-message');
+                msgEl.textContent = cardData.message;
+                msgEl.classList.remove('typing-cursor');
+                btnSkipTypewriter.classList.add('hidden');
+                triggerBirthdayConfetti(1);
+            });
+
+            // Tombol Kirim Peluk & Confetti
+            const btnHug = document.getElementById('btn-hug');
+            const hugCounterBox = document.getElementById('hug-counter-box');
+            const hugCountEl = document.getElementById('hug-count');
+            const hugSweetMsg = document.getElementById('hug-sweet-msg');
+
+            const hugNotes = [
+                "Peluk hangat & doa terbaik khusus buat hari ulang tahun Abel! 🎂",
+                "Satu peluk lagi biar makin kangen! ✨",
+                "Unlimited virtual hug terkirim buat perempuan paling istimewa! 💖",
+                "Semoga tahun ini penuh tawa, berkah, dan hal-hal manis dan menyenangkan! 🌸"
+            ];
+
+            btnHug.addEventListener('click', () => {
+                hugCount++;
+                hugCounterBox.classList.remove('hidden');
+                hugCountEl.textContent = hugCount;
+                hugSweetMsg.textContent = hugNotes[(hugCount - 1) % hugNotes.length];
+                triggerBirthdayConfetti(1.2);
+            });
+
+            // Tombol Ulangi Kejutan dari Awal
+            document.getElementById('btn-replay').addEventListener('click', () => {
+                dodgeCount = 0;
+                btnNo.style.position = '';
+                btnNo.style.left = '';
+                btnNo.style.top = '';
+                btnNo.style.width = '';
+                teaseText.textContent = "*Jawab jujur ya, sensor ulang tahun aktif 24 jam~";
+                
+                candlesBlown = false;
+                document.querySelectorAll('.candle-flame').forEach(f => f.classList.remove('extinguished'));
+                document.querySelectorAll('.candle-smoke').forEach(s => s.classList.remove('puff'));
+                const glowAura = document.getElementById('candle-glow-aura');
+                if (glowAura) glowAura.style.opacity = '1';
+                wishToast.classList.add('hidden');
+                btnBlowCandles.classList.remove('hidden');
+                btnToGiftStage.classList.add('hidden');
+
+                giftTaps = 0;
+                giftBoxTrigger.classList.remove('gift-opened', 'animate-wiggle');
+                if (giftInnerGlow) giftInnerGlow.style.opacity = '0';
+                giftTapCounter.textContent = `Ketuk ${GIFT_MAX_TAPS}x lagi`;
+                giftInstruction.textContent = "Ketuk kotak kadonya berkali-kali sampai pitanya terlepas ya! ✨";
+                giftProgressBar.style.width = '0%';
+                giftProgressWrap.classList.remove('hidden');
+                giftRevealBadge.classList.add('hidden');
+                btnToEnvelopeStage.classList.add('hidden');
+
+                envelopeBox.classList.remove('open');
+
+                setStage(1);
+            });
+
+
+            // =========================================================
+            // CONFETTI ULANG TAHUN & PARTIKEL CANVAS LATAR BELAKANG
+            // =========================================================
+            function triggerBirthdayConfetti(intensity = 1) {
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: Math.floor(70 * intensity),
+                        spread: 75,
+                        origin: { y: 0.65 },
+                        colors: ['#F4ACB7', '#E07A8C', '#F9DEC9', '#FFE5EC', '#FFB703']
+                    });
+                }
+            }
+
+            const canvas = document.getElementById('ambient-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class AmbientParticle {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = canvas.height + Math.random() * 120;
+                    this.size = Math.random() * 9 + 6;
+                    this.speedY = Math.random() * 0.55 + 0.25;
+                    this.opacity = Math.random() * 0.28 + 0.1;
+                    this.type = Math.random() > 0.45 ? 'heart' : 'sparkle';
+                    this.sway = Math.random() * Math.PI * 2;
+                }
+                update() {
+                    this.y -= this.speedY;
+                    this.sway += 0.015;
+                    this.x += Math.sin(this.sway) * 0.35;
+                    if (this.y < -30) this.reset();
+                }
+                draw() {
+                    ctx.save();
+                    ctx.globalAlpha = this.opacity;
+                    ctx.fillStyle = this.type === 'heart' ? '#F4ACB7' : '#F9DEC9';
+                    ctx.font = `${this.size}px sans-serif`;
+                    ctx.fillText(this.type === 'heart' ? '♥' : '✦', this.x, this.y);
+                    ctx.restore();
+                }
+            }
+
+            for (let i = 0; i < 24; i++) {
+                const p = new AmbientParticle();
+                p.y = Math.random() * canvas.height;
+                particles.push(p);
+            }
+
+            function animateAmbient() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.update();
+                    p.draw();
+                });
+                requestAnimationFrame(animateAmbient);
+            }
+            animateAmbient();
+        });
+    </script>
+</body>
+</html>
